@@ -1,13 +1,14 @@
 #include <iostream>
 #include "core/market_data.hpp"
 #include "core/order.hpp"
+#include "data/csv_loader.hpp"
+#include "data/data_feed.hpp"
 /*
-#include "core/portfolio.h"
+#include "core/portfolio.hpp"
 #include "strategy/strategy_base.h"
 #include "strategy/my_strategy.h"
 #include "risk/risk_manager.h"
-#include "data/csv_loader.h"
-#include "data/data_feed.h"
+
 #include "utils/logger.h"
 #include "utils/config.h"*/
 
@@ -18,6 +19,16 @@ class TradingBot {
 
 int main() {
     TradingBot bot;
+
+    tb::CsvLoader loader("src/data/sample_data1.csv");
+    while (loader.has_next()) {
+        auto row = loader.get_next_row();
+        for (const auto& cell : row) {
+            std::cout << cell << " | ";
+        }
+        std::cout << "\n";
+    }
+
     return 0;
 }
 
