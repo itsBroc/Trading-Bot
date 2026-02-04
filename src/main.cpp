@@ -20,13 +20,15 @@ class TradingBot {
 int main() {
     TradingBot bot;
 
-    tb::CsvLoader loader("src/data/sample_data1.csv");
-    while (loader.has_next()) {
-        auto row = loader.get_next_row();
-        for (const auto& cell : row) {
-            std::cout << cell << " | ";
-        }
-        std::cout << "\n";
+    tb::DataFeed feed("src/data/sample_data1.csv");
+    while (feed.has_next()) {
+        tb::Candle c = feed.next();
+        std::cout
+            << c.ts << " "
+            << c.symbol << " "
+            << c.open << " "
+            << c.close << " "
+            << c.volume << "\n";        
     }
 
     return 0;
